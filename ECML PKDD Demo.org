@@ -14,59 +14,79 @@ CandidateGenerator generator = new AssociationGenerator(0.2);
 
 Next, we choose a basis selector, here the greedy algorithm.
 
-`BasisSelector selector = new GreedySelector();`
+#+BEGIN_SRC java
+BasisSelector selector = new GreedySelector();
+#+END_SRC
 
 
 And finally, the combinator to generate the last factor matrix is initialized. We chose here the density-greedy combinator.
 
-`Combinator combinator = New DensityGreedyCombinator();`
+#+BEGIN_SRC java
+Combinator combinator = New DensityGreedyCombinator();
+#+END_SRC
+
 
 Next, we import a data set, in this case from an arff file. First load the arff file into an Instances object
+#+BEGIN_SRC java
+Instances dataInst = new DataSource("data.arff").getDataSet();
+#+END_SRC
 
-`Instances dataInst = new DataSource("data.arff").getDataSet();`
 
 The instances need to be set all to the nominal attribute type {0,1} (or {1,0}, the order does not matter, 1 is considered true, 0 as false).
 
 Next, the Instaces are transformed into a !BooleanMatrix object:
+#+BEGIN_SRC java
+BooleanMatrix original = new BooleanMatrix(dataInst);
+#+END_SRC
 
-`BooleanMatrix original = new BooleanMatrix(dataInst);`
 
 Alternatively, you can just generate the !BooleanMatrix object directly:
-
-`BooleanMatrix original = new BooleanMatrix( new byte[][]{
+#+BEGIN_SRC java
+BooleanMatrix original = new BooleanMatrix( new byte[][]{
                  new byte[]{TRUE,FALSE,FALSE,TRUE},
                  new byte[]{FALSE,TRUE,FALSE,FALSE},
                  new byte[]{FALSE,FALSE,TRUE,TRUE},
-                 new byte[]{TRUE,FALSE,FALSE,TRUE}`
+                 new byte[]{TRUE,FALSE,FALSE,TRUE}
+#+END_SRC
+
 
 Then, decomposing the matrix can be done by first combining the three steps into one algorithm:
+#+BEGIN_SRC java
+BooleanMatrixDecomposition bmd = new
+BooleanMatrixDecomposition(generator, selector, combinator);
+#+END_SRC
 
-`BooleanMatrixDecomposition bmd = new BooleanMatrixDecomposition(generator, selector, combinator);`
 
 and then decompose the matrix with the call
+#+BEGIN_SRC java
+Tuple<BooleanMatrix, BooleanMatrix> t = bmd.decompose(original, 15);
+#+END_SRC
 
-`Tuple<BooleanMatrix, BooleanMatrix> t = bmd.decompose(original, 15);`
 
 15 is the dimension of the decomposed matrix, and the resulting Tuple object is just a container for the two resulting matrices. To put them into more meaningful objects, we can do:
-
-`BooleanMatrix c = t_1;
-BooleanMatrix b = t_2;`
+#+BEGIN_SRC java
+BooleanMatrix c = t_1;
+BooleanMatrix b = t_2;
+#+END_SRC
 
 with c * b = original
 
 To calculate the reconstruction error, we first multiply the matrices:
-
-`BooleanMatrix reconstruction = c.booleanProduct(b);`
+#+BEGIN_SRC java
+BooleanMatrix reconstruction = c.booleanProduct(b);
+#+END_SRC
 
 and calculate the relative reconstruction error:
-
-`double reconstructionerror = original.relativeReconstructionError(reconstruction, onesWeight);`
+#+BEGIN_SRC java
+double reconstructionerror =
+original.relativeReconstructionError(reconstruction, onesWeight);
+#+END_SRC
 
 onesWeight is the weight of 1->0 errors relative to 0->1 errors. 
 
 ## Example Code: Decompose Matrix and Print Factor Matrix, Original Matrix and Reconstruction
-
-`BooleanMatrixDecomposition algorithm = 
+#+BEGIN_SRC java
+BooleanMatrixDecomposition algorithm = 
     new BooleanMatrixDecomposition(new AssociationGenerator(0.2), 
 				   new FastLoc(),
 				   new CombinatorPipeline(new DensityGreedyCombinator(), 
@@ -104,15 +124,15 @@ Instances additionalLearnableRepresentation = b_additionalLearnableRepresentatio
 System.out.println("Basis: \n" + b(basisRows));
 System.out.println("Representation: \n" + b(learnableRepresentation));
 System.out.println("Reconstruction: \n" + b(learnableRepresentation).booleanProduct(b(basisRows)));
-System.out.println("Original: \n" + b(instances));`
-
+System.out.println("Original: \n" + b(instances));
+#+END_SRC
 
 ## Example Code: Decompose Matrix and Graphically Compare the Matrices
 
 
 
-
-`// load some data
+#+BEGIN_SRC java
+// load some data
 Instances instances = new DataSource(file).getDataSet();
 for (double tau = 0.15; tau < 0.25; tau += 0.01) {
 	     // create boolean matrix decomposition algorithm,
@@ -150,16 +170,16 @@ for (double tau = 0.15; tau < 0.25; tau += 0.01) {
 	     System.out.println("Relative reconstruction error for tau = " + tau + 
 				 " = " + 
 				 a.relativeReconstructionError(c.booleanProduct(b), 1d));
-}`
-
+}
+#+END_SRC
 This example executes the method 
-
-`// draw the result
+#+BEGIN_SRC java
+// draw the result
 DecompositionLayout.showDecomposition(
            file + " tau = " + tau, 
            instances,
            learnableRepresentation, 
-	   basisRows);`
-
+	   basisRows);
+#+END_SRC
 This opens a window depicting the decomposition, an example would be this (left: reconstruction, product of the two stripes, red: errors; right: original matrix, teal: Unknown values):
 ![Example visualization](http://projects.informatik.uni-mainz.de/bmad/raw-attachment/wiki/Demo/demo.png)
