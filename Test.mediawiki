@@ -3,30 +3,27 @@
 Let B be the two-element Boolean algebra, that is, the set {0, 1} equipped with binary operations ∧ (AND), ∨ (OR), and the unary operation ¬ (NOT). First, we define the Boolean matrix product. Let A ∈ B h×m and B ∈ B m×w be two Boolean matrices for some natural numbers h, w, m ∈ N. Their Boolean product A ⊗ B ∈ B h×w is defined as follows:
 
 
-{{{
-#!latex
+<math>
   $A\otimes B := \left[\bigvee_{k = 1}^{m}A_{i,k}\wedge B_{k,j}\right]_{i,j}.$
-}}}
+</math>
 
 Real world data often contains missing values (which we denote by ’?’). We want to allow Boolean matrices with missing values as input for our decomposition algorithms. Given a boolean matrix A ∈ (B ∪ {?}) h×w (possibly with some values missing) and a parameter d ∈ {1, . . . , h}, we want to find factor matrices C ∈ B h×d and B ∈ B d×w , such that the reconstruction C ⊗ B is as close to the original matrix A as possible. More precisely, we define the reconstruction error E as follows:
 
-{{{
-#!latex
+<math>
   $E(A, \tilde{A}) := 
     \#\big\{
       (i, j)\in\{1,\dots,h\}\times\{1,\dots,w\}: 
       A_{i, j} \neq ?\,\textrm{and}\, A_{i, j} \neq \tilde{A}_{i, j}
     \big\}$
-}}}
+</math>
 
 for A ∈ (B ∪ {?}) h×w and A ˜ ∈ B h×w , that is, the number of entries in A ˜ that differ from known values of the matrix A. If all entries of A are known, this error is just the L 1 norm of the real-valued difference between A ˜ and A. If we want to value different kinds of errors (0 → 1 vs. 1 → 0) differently, we can also consider the following measure for the reconstruction error:
 
-{{{
-#!latex
+<math>
  $E_c(A, \tilde{A}) := 
     c\cdot\#\big\{(i, j): A_{i, j} = 1 \neq \tilde{A}_{i,j}\big\} + 
           \#\big\{(i, j): A_{i, j} = 0 \neq \tilde{A}_{i,j}\big\} $
-}}}
+</math>
 
 for some positive constant c ∈ R >0 . Large values of c mean that 1 → 0 errors have more weight, while c < 1 means that 0 → 1 errors are more important. For c = 1 the weighted reconstruction error E 1 coincides with the unweighted version E. Using these definitions, a more precise formulation of the boolean matrix decomposition problem is as follows: given A ∈ (B ∪ {?}) h×w , compression dimension d ∈ {1, . . . , h} and the weight c ∈ R >0 , find matrices C ∈ B h×d and B ∈ B d×w , such that the reconstruction error E c (A, C ⊗ B) is minimized. 
 
@@ -54,22 +51,20 @@ This is a trivial way to generate candidate patterns: if all values are known, o
 
 This is a candidate generation method proposed by Miettinen et al. as first step of their DBP-Algorithm. Let τ ∈ [0, 1] be some threshold value. For i, j ∈ {1, . . . , w} let
 
-{{{
-#!latex
+<math>
   $\alpha(i\Rightarrow j) := 
     \frac{\#\big\{k\in\{1,\dots,h\}\,: A_{k,i} = 1 = A_{k,j}\big\}}
          {\#\big\{k\in\{1,\dots,h\}\,: A_{k,i} = 1\big\}}$
-}}}
+</math>
 denote the association between the i-th and the j-th column of the matrix A. The candidate matrix K ∈ {0, 1} w×w is then defined as follows:
-{{{
-#!latex
+<math>
  $K_{i, j} := \left\{	
     \begin{array}{ll}
       1 & \textrm{if}\quad\alpha(i\Rightarrow j) \geq \tau \\
       0 & \textrm{otherwise}
     \end{array}
   \right.$
-}}}
+</math>
 
 The parameter τ can be used to control level of confidence. For τ = 1, in order for the (i, j)-th entry of K to be 1, all of ones contained in the i-th column must also be contained in the j-th column. For τ = 0, the predicate α(i ⇒ j) ≥ τ becomes trivially true, yielding a candidates matrix filled with ones. There seems to be no obvious natural choice for τ , so that the whole algorithm gets parameterized by one more parameter. The quality of the reconstruction strongly depends on the choice of τ , which can be easily found e.g. by a one-dimensional grid search.
 
@@ -77,8 +72,7 @@ The parameter τ can be used to control level of confidence. For τ = 1, in orde
 
  For each pair of rows of the matrix A, the minimum is calculated entrywise, yielding a candidate pattern. Due to the same argument as for Identity, all unknowns in the candidate pattern should be replaced by zeroes, i.e. K ∈ {0, 1} h^2×w  :
 
-{{{
-#!latex
+<math>
   $K_{i + (j-1)\cdot h,m} := 
     \left\{	
       \begin{array}{ll}
@@ -87,7 +81,7 @@ The parameter τ can be used to control level of confidence. For τ = 1, in orde
       \end{array}
     \right.,
     \quad i,j\in\{1,\dots,h\},\,m \in \{1,\dots,w\}.$
-}}}
+</math>
 
 === Basis Selection ===
 
@@ -96,8 +90,7 @@ We now turn to basis selection subalgorithms. These subalgorithms choose exactly
 ==== Greedy Algorithm ====
 
 This subalgorithm was used as the second step in Miettinen’s DBP algorithm. First, C and B are initialized as zero matrices of required dimensions. Then, for each k ∈ {1, . . . , d}, the k-th row of B is set to one of the candidate rows from the matrix K, and the k-th column of C is modified accordingly, such that the reconstruction error decreases as much as possible, given all previous basis rows and columns of C. More precisely, for each k, we test all remaining candidate rows ρ as follows: we calculate the potential k-th column of C, by setting:
-{{{
-#!latex
+<math>
   $C^\rho_{i, k} := \left\{
     \begin{array}{ll}
       1 & \textrm{if}\quad dE^+_c(\rho, A, \tilde{A}^{[k-1]}, i) > 0 \\
@@ -105,12 +98,11 @@ This subalgorithm was used as the second step in Miettinen’s DBP algorithm. Fi
     \end{array}
   \right., 
   \quad i\in\{1,\dots,h\},$
-}}}
+</math>
 
 where A ˜ [k−1] = C [k−1] ⊗ B [k−1] is the approximation obtained in the previous k − 1 steps, and
 
-{{{
-#!latex
+<math>
   $dE^+_c(\rho, A, \tilde{A}, i) := 
     c\cdot\#\{
       j: \rho_j = 1, 
@@ -119,18 +111,17 @@ where A ˜ [k−1] = C [k−1] ⊗ B [k−1] is the approximation obtained in th
       \tilde{A}_{i, j} = 0, 
       A_{i, j} = 0 
     \}$
-}}}
+</math>
 
 the change of the reconstruction error wrt. A in case of inclusion of the candidate ρ into the i-th row of approximation matrix A. Then we set
 
-{{{
-#!latex
+<math>
  $B^{[k]}_{k, \bullet} = \rho^\ast := 
       argmax_{\rho\in K} 
         \sum_{i=1, C^\rho_{i, k} = 1}^h 
           dE^+_k(\rho, A, \tilde{A}^{[k-1]},i) \\
   C^{[k]}_{\bullet, k} = C^{\rho^*}_{\bullet, k},$
-}}}
+</math>
 
 where M k,• and M •,k denotes k-th row, resp. k-th column of a matrix M .
 
@@ -142,14 +133,13 @@ This is an improved version of the previous subalgorithm, used by Miettinen in t
 ==== Minor variations of the local search ====
 
 Several minor modifications of the local search are possible. For example, we augmented the algorithm by a preprocessing step, in which we calculate
-{{{
-#!latex
+<math>
   $P_\rho := 
     \big\{
       j\in\{1,\dots,h\}\,:
       \,dE^+_c(\rho, A, 0_{h\times w}, j) > 0
     \big\}.$
-}}}
+</math>
 
 This set contains those rows of A (their indices, to be more precise), for which the candidate ρ is ’potentially rather useful’, in the sense that the corresponding entry of C ρ would be set to 1 for k = 1 (that is, ρ is useful if one ignores all other candidates). When calculating C ρ i,k for k > 1, we simply set all entries for i ∈ P ρ to zero. We thus ignore the theoretical possibility, that a candidate that is harmful by itself can become useful after inclusion of other candidates. This modification does not seem to affect the quality of the basis, but enables us to omit some of the unnecessary calculations.
 
@@ -168,8 +158,7 @@ One can also reconstruct the matrix C from scratch. We start with an empty row C
 === Density-greedy algorithm ===
 
 The previous algorithm has it’s weaknesses, as illustrated by the following example. Consider
-{{{
-#!latex
+<math>
   $B := 
    \left[
      \begin{array}{cccc}
@@ -186,24 +175,22 @@ The previous algorithm has it’s weaknesses, as illustrated by the following ex
         1 & 1 & 1 & 0
       \end{array}
     \right].$
-}}}
+</math>
 
 Obviously, the matrix A can be represented by rows of the matrix B (OR-ing first three basis rows). The cover-greedy algorithm, however, would calculate
 
-{{{
-#!latex
+<math>
  $dE^+_1\left(
     \left[\begin{array}{cccc}1 & 1 & 1 & 1\end{array}\right],
     \left[\begin{array}{cccc}1 & 1 & 1 & 0\end{array}\right],
     \left[\begin{array}{cccc}0 & 0 & 0 & 0\end{array}\right],
     1 
   \right) = 3 - 1 = 2 > 1, $
-}}}
+</math>
 
 include the last basis row, and then terminate yielding a suboptimal solution. Also note that postprocessing this suboptimal solution with the Iter would not improve it. To avoid this, instead of minimizing the reconstruction error itself in each step, we maximize the reconstruction error improvement density:
 
-{{{
-#!latex
+<math>
  $dens_c(\rho, A, \tilde{A}) := \left\{
     \begin{array}{ll}
       \frac{
@@ -235,11 +222,10 @@ include the last basis row, and then terminate yielding a suboptimal solution. A
       -1 & \textrm{if denominator is 0} 
     \end{array}
   \right..$
-}}}
+</math>
 
 Again considering the example, we calculate:
-{{{
-#!latex
+<math>
  $dens_1\left(
     \left[
       \begin{array}{cccc}
@@ -258,7 +244,7 @@ Again considering the example, we calculate:
     \right],
     1 
   \right) = \frac{3 - 1}{3 + 1} = \frac{1}{2},$
-}}}
+</math>
 
 and on the other hand
 {{{ 
@@ -281,6 +267,6 @@ and on the other hand
     \right],
     1 
   \right) = \frac{1 - 0}{1 + 0} = 1.$
-}}}
+</math>
 
 That means that basis rows with a single 1 are preferred to the row with four 1’s, therefore this greedy algorithm would generate the exact solution. In general, this greedy algorithm proceeds in many smaller steps, preferring ’environment friendlier’ basis vectors with few 1’s to those basis vectors with many 1’s. This algorithm can be used to generate a good initial guess for Iter.
