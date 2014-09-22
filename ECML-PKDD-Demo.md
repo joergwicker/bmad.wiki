@@ -181,4 +181,4 @@ This example executes the method
 > 	   basisRows);
 
 This opens a window depicting the decomposition, an example would be this (left: reconstruction, product of the two stripes, red: errors; right: original matrix, teal: Unknown values):
-[[Image(demo.png)]]
+![Example visualization](http://projects.informatik.uni-mainz.de/bmad/raw-attachment/wiki/Demo/demo.png)
