@@ -182,4 +182,6 @@ DecompositionLayout.showDecomposition(
 	   basisRows);
 #+END_SRC
 This opens a window depicting the decomposition, an example would be this (left: reconstruction, product of the two stripes, red: errors; right: original matrix, teal: Unknown values):
-![Example visualization](http://projects.informatik.uni-mainz.de/bmad/raw-attachment/wiki/Demo/demo.png)
+
+
+[[file:http://projects.informatik.uni-mainz.de/bmad/raw-attachment/wiki/Demo/demo.png][Example visualization]]
