@@ -8,7 +8,7 @@ The software is licenced under GPLv3, source and binaries are available for down
 _The Wiki is still under construction!_
 
 
-[wiki:Demo ECML Demo]
+[ECML PKDD Demo]
 
 
 [wiki:Documentation]
