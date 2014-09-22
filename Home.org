@@ -9,4 +9,5 @@ _The Wiki is still under construction!_
 
 [[ECML PKDD Demo][ECML/PKDD Demo]]
 
+[[Cite]]
 
