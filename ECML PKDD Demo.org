@@ -1,15 +1,16 @@
-# Demo
+* Demo
 
 This page gives an overview on the demo of BMaD for ECML/PKDD 2014.
 
 BMaD provides methods to decompose Boolean matrices into two factor matrices. Additionally, it offers methods to evaluate and visualize the results. It is written in Java.
 
-## Step by Step Boolean Matrix Decomposition
+** Step by Step Boolean Matrix Decomposition
 
 First, we choose and initialize the candidate generator, in this case, we use a generator based on associations. The parameter a threshold for the associations. 
 
-`CandidateGenerator generator = new AssociationGenerator(0.2);`
-
+#+BEGIN_SRC java
+CandidateGenerator generator = new AssociationGenerator(0.2);
+#+END_SRC
 
 Next, we choose a basis selector, here the greedy algorithm.
 
