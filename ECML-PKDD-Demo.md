@@ -66,53 +66,44 @@ onesWeight is the weight of 1->0 errors relative to 0->1 errors.
 ## Example Code: Decompose Matrix and Print Factor Matrix, Original Matrix and Reconstruction
 
 `BooleanMatrixDecomposition algorithm = `
-            `new BooleanMatrixDecomposition(`
-                `new AssociationGenerator(0.2), `
-                `new FastLoc(),`
-                `new CombinatorPipeline(`
-                    `new DensityGreedyCombinator(), `
-                    `new Iter()`
-                `), `
-                `1d`
-            `);`
+    `new BooleanMatrixDecomposition(new AssociationGenerator(0.2), `
+				   `new FastLoc(),`
+				   `new CombinatorPipeline(new DensityGreedyCombinator(), `
+							  `new Iter()), `
+				   `1d);`
        
-        `Instances instances = new BooleanMatrix( new byte[][]{`
-                `new byte[]{TRUE,FALSE,FALSE,TRUE},`
-                `new byte[]{FALSE,TRUE,FALSE,FALSE},`
-                `new byte[]{FALSE,FALSE,TRUE,TRUE},`
-                `new byte[]{TRUE,FALSE,FALSE,TRUE}`
-            `}`
-        `).toInstances();`
+`Instances instances = new BooleanMatrix( new byte[][]{`
+					      `new byte[]{TRUE,FALSE,FALSE,TRUE},`
+					      `new byte[]{FALSE,TRUE,FALSE,FALSE},`
+					      `new byte[]{FALSE,FALSE,TRUE,TRUE},`
+					      `new byte[]{TRUE,FALSE,FALSE,TRUE}}).toInstances();`
         
-        `Instances additionalInstances = new BooleanMatrix( new byte[][]{`
-                `new byte[]{FALSE,FALSE,TRUE,TRUE},`
-                `new byte[]{TRUE,TRUE,FALSE,FALSE},`
-                `new byte[]{FALSE,TRUE,TRUE,FALSE},`
-                `new byte[]{TRUE,FALSE,FALSE,TRUE}`
-            `}`
-        `).toInstances();`
+`Instances additionalInstances = new BooleanMatrix( new byte[][]{`
+							`new byte[]{FALSE,FALSE,TRUE,TRUE},`
+							`new byte[]{TRUE,TRUE,FALSE,FALSE},`
+							`new byte[]{FALSE,TRUE,TRUE,FALSE},`
+							`new byte[]{TRUE,FALSE,FALSE,TRUE}}).toInstances();`
         
         
-         `// decompose`
-         `Tuple<Instances, Instances> t = algorithm.decompose(instances, 2); // 3 = dim of the basis = height of the basis`
+`// decompose`
+`Tuple<Instances, Instances> t = algorithm.decompose(instances, 2);`
+`// 3 = dim of the basis = height of the basis`
                         
-        `// notice, that the decompose() method is "the right way round",`
-        `// from Weka's point of view`
-        `Instances basisRows = t._2;`
-        `Instances learnableRepresentation = t._1;`
-           
-        `// now decompose the second part`
-        `BooleanMatrix b_additionalLearnableRepresentation = algorithm.compress(`
-            `new BooleanMatrix(additionalInstances), `
-            `new BooleanMatrix(basisRows)`
-        `);`
+`// notice, that the decompose() method is "the right way round",`
+`// from Weka's point of view`
+`Instances basisRows = t._2;`
+`Instances learnableRepresentation = t._1;`
+
+`// now decompose the second part`
+`BooleanMatrix b_additionalLearnableRepresentation = algorithm.compress(new BooleanMatrix(additionalInstances), `
+								       `new BooleanMatrix(basisRows));`
         
-        `Instances additionalLearnableRepresentation = b_additionalLearnableRepresentation.toInstances();`
+`Instances additionalLearnableRepresentation = b_additionalLearnableRepresentation.toInstances();`
         
-        `System.out.println("Basis: \n" + b(basisRows));`
-        `System.out.println("Representation: \n" + b(learnableRepresentation));`
-        `System.out.println("Reconstruction: \n" + b(learnableRepresentation).booleanProduct(b(basisRows)));`
-        `System.out.println("Original: \n" + b(instances));`
+`System.out.println("Basis: \n" + b(basisRows));`
+`System.out.println("Representation: \n" + b(learnableRepresentation));`
+`System.out.println("Reconstruction: \n" + b(learnableRepresentation).booleanProduct(b(basisRows)));`
+`System.out.println("Original: \n" + b(instances));`
 
 
 ## Example Code: Decompose Matrix and Graphically Compare the Matrices
@@ -120,53 +111,45 @@ onesWeight is the weight of 1->0 errors relative to 0->1 errors.
 
 
 
-                            `// load some data`
-			    `Instances instances = new DataSource(file).getDataSet();`
-                            `for (double tau = 0.15; tau < 0.25; tau += 0.01) {`
-			        `// create boolean matrix decomposition algorithm,`
-			        `// consisting of a candidate generator, basis selector,`
-			        `// and a combinator`
-			        `BooleanMatrixDecomposition algorithm = `
-			        	`new BooleanMatrixDecomposition(`
-			                `new AssociationGenerator(tau), `
-			                `new FastLoc(),`
-			                `new CombinatorPipeline(`
-			                    `new DensityGreedyCombinator(), `
-			                    `new Iter()`
-			                `), `
-			                `1d`
-			            `);`
+`// load some data`
+`Instances instances = new DataSource(file).getDataSet();`
+`for (double tau = 0.15; tau < 0.25; tau += 0.01) {`
+	     `// create boolean matrix decomposition algorithm,`
+	     `// consisting of a candidate generator, basis selector,`
+	     `// and a combinator`
+	     `BooleanMatrixDecomposition algorithm = `
+	         `new BooleanMatrixDecomposition(new AssociationGenerator(tau), `
+						`new FastLoc(),`
+						`new CombinatorPipeline(new DensityGreedyCombinator(), `
+								       `new Iter()), `
+						`1d);`
                     
-			        `// decompose`
-			        `Tuple<Instances, Instancest = algorithm.decompose(instances,`
-			        		`max(instances.numAttributes() / 100, 8));`
+	     `// decompose`
+	     `Tuple<Instances, Instancest = algorithm.decompose(instances,`
+								`max(instances.numAttributes() / 100, 8));`
                     
-			        `// notice, that the decompose() method is "the right way round",`
-			        `// from Weka's point of view`
-			        `Instances basisRows = t._2;`
-			        `Instances learnableRepresentation = t._1;`
+	     `// notice, that the decompose() method is "the right way round",`
+	     `// from Weka's point of view`
+	     `Instances basisRows = t._2;`
+	     `Instances learnableRepresentation = t._1;`
                     
-			        `// draw the result`
-			        `DecompositionLayout.showDecomposition(`
-			            `file + " tau = " + tau, `
-			            `instances,`
-			        	`learnableRepresentation, `
-			        	`basisRows`
-			        `);`
+	     `// draw the result`
+	     `DecompositionLayout.showDecomposition(file + " tau = " + tau, `
+						   `instances,`
+						   `learnableRepresentation, `
+						   `basisRows);`
 			        
-			        `// for calculation of errors,`
-			        `// convert everything to boolean matrices again`
-			        `BooleanMatrix a = new BooleanMatrix(instances);`
-			        `BooleanMatrix b = new BooleanMatrix(basisRows);`
-			        `BooleanMatrix c = new BooleanMatrix(learnableRepresentation);`
-			        
-			        `// print the reconstruction error`
-			        `System.out.println(`
-			            `"Relative reconstruction error for tau = " + tau + `
-			            `" = " + `
-			            `a.relativeReconstructionError(c.booleanProduct(b), 1d)`
-			        `);`
-			    `}`
+	     `// for calculation of errors,`
+	     `// convert everything to boolean matrices again`
+	     `BooleanMatrix a = new BooleanMatrix(instances);`
+	     `BooleanMatrix b = new BooleanMatrix(basisRows);`
+	     `BooleanMatrix c = new BooleanMatrix(learnableRepresentation);`
+	     
+	     `// print the reconstruction error`
+	     `System.out.println("Relative reconstruction error for tau = " + tau + `
+				 `" = " + `
+				 `a.relativeReconstructionError(c.booleanProduct(b), 1d));`
+`}`
 
 This example executes the method 
 
