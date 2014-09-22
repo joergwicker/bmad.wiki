@@ -120,10 +120,9 @@ onesWeight is the weight of 1->0 errors relative to 0->1 errors.
 
 
 
-`// load some data`
+                            `// load some data`
 			    `Instances instances = new DataSource(file).getDataSet();`
-                
-			    `for (double tau = 0.15; tau < 0.25; tau += 0.01) {`
+                            `for (double tau = 0.15; tau < 0.25; tau += 0.01) {`
 			        `// create boolean matrix decomposition algorithm,`
 			        `// consisting of a candidate generator, basis selector,`
 			        `// and a combinator`
