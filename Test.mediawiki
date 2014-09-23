@@ -188,12 +188,37 @@ Obviously, the matrix A can be represented by rows of the matrix <math>B</math> 
 include the last basis row, and then terminate yielding a suboptimal solution. Also note that postprocessing this suboptimal solution with the Iter would not improve it. To avoid this, instead of minimizing the reconstruction error itself in each step, we maximize the reconstruction error improvement density:
 
 <math>
- dens_c(\rho, A, \tilde{A}) := \left\{
+ dens_c(\rho, A, \tilde{A}) :=
     \begin{cases}
-      
+      \frac{
+        c\cdot\#\{
+          j: 
+          \rho_j = 1, 
+          \tilde{A}_{j} = 0, 
+          A_{j} = 1
+        \} - 
+        \#\{
+          j: 
+          \rho_j = 1, 
+          \tilde{A}_{j} = 0, A_{j} = 0 
+        \}
+      }{
+        c\cdot\#\{
+          j: 
+          \rho_j = 1, 
+          \tilde{A}_{j} = 0, 
+          A_{j} = 1
+        \} + 
+        \#\{
+          j: 
+          \rho_j = 1, 
+          \tilde{A}_{j} = 0, 
+          A_{j} = 0 
+        \}
+      } &\text{if defined} \\
       -1 & \text{if denominator is 0}
     \end{cases}
-  \right..
+  .
 </math>
 
 Again considering the example, we calculate:
