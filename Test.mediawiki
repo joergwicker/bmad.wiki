@@ -157,7 +157,7 @@ One can also reconstruct the matrix <math>C</math> from scratch. We start with a
 === Density-greedy algorithm ===
 
 The previous algorithm has it’s weaknesses, as illustrated by the following example. Consider
-<math>\left( \begin{smallmatrix} a&b \\ c&d \end{smallmatrix} \right)</math>
+<math>\left( \begin{matrix} a&b \\ c&d \end{matrix} \right)</math>
 
 
 Obviously, the matrix A can be represented by rows of the matrix <math>B</math> (OR-ing first three basis rows). The cover-greedy algorithm, however, would calculate
