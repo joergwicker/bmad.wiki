@@ -185,7 +185,7 @@ Obviously, the matrix A can be represented by rows of the matrix <math>B</math> 
  dE^+_1\left(
     \left[\begin{matrix}1 & 1 & 1 & 1\end{matrix}\right],
     \left[\begin{matrix}1 & 1 & 1 & 0\end{matrix}\right],
-    
+    \left[\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right]
   \right) = 3 - 1 = 2 > 1,
 </math>
 
