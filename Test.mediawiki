@@ -157,6 +157,7 @@ One can also reconstruct the matrix <math>C</math> from scratch. We start with a
 === Density-greedy algorithm ===
 
 The previous algorithm has it’s weaknesses, as illustrated by the following example. Consider
+
 <math>
  B := 
    \left[
@@ -168,6 +169,7 @@ The previous algorithm has it’s weaknesses, as illustrated by the following ex
      \end{matrix}
    \right]
 </math>
+
 <math>
   A := 
     \left[
@@ -176,15 +178,16 @@ The previous algorithm has it’s weaknesses, as illustrated by the following ex
       \end{matrix}
     \right].
 </math>
+
 Obviously, the matrix A can be represented by rows of the matrix <math>B</math> (OR-ing first three basis rows). The cover-greedy algorithm, however, would calculate
 
 <math>
- $dE^+_1\left(
+ dE^+_1\left(
     \left[\begin{matrix}1 & 1 & 1 & 1\end{matrix}\right],
     \left[\begin{matrix}1 & 1 & 1 & 0\end{matrix}\right],
     \left[\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right],
     1 
-  \right) = 3 - 1 = 2 > 1, $
+  \right) = 3 - 1 = 2 > 1,
 </math>
 
 include the last basis row, and then terminate yielding a suboptimal solution. Also note that postprocessing this suboptimal solution with the Iter would not improve it. To avoid this, instead of minimizing the reconstruction error itself in each step, we maximize the reconstruction error improvement density:
