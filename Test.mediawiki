@@ -69,7 +69,7 @@ The parameter <math>\tau</math> can be used to control level of confidence. For 
 
 ==== Intersection ==== 
 
-For each pair of rows of the matrix <math>A</math>, the minimum is calculated entrywise, yielding a candidate pattern. Due to the same argument as for Identity, all unknowns in the candidate pattern should be replaced by zeroes, i.e. <math>K\in {0, 1} h^2×w</math>:
+For each pair of rows of the matrix <math>A</math>, the minimum is calculated entrywise, yielding a candidate pattern. Due to the same argument as for Identity, all unknowns in the candidate pattern should be replaced by zeroes, i.e. <math>K\in \{0, 1\}^{h^2\times w}</math>:
 
 <math>
   K_{i + (j-1)\cdot h,m} := 
