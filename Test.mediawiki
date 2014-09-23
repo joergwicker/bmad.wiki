@@ -215,48 +215,16 @@ j:
 </math>
 
 Again considering the example, we calculate:
+
+
 <math>
- $dens_1\left(
-    \left[
-      \begin{matrix}
-        1 & 1 & 1 & 1
-      \end{matrix}
-    \right],
-    \left[
-      \begin{matrix}
-        1 & 1 & 1 & 0
-      \end{matrix}
-    \right],
-    \left[
-      \begin{matrix}
-        0 & 0 & 0 & 0
-      \end{matrix}
-    \right],
-    1 
-  \right) = \frac{3 - 1}{3 + 1} = \frac{1}{2},$
+ dens_1\left([1\qquad 1\qquad 1\qquad 1 ], [1\qquad 1\qquad 1\qquad 0], [0\qquad 0\qquad 0\qquad 0],1\right)=\frac{3-1}{3+1}=\frac{1}{2}
 </math>
 
 and on the other hand
 
 <math>
- dens_1\left(
-    \left[
-      \begin{matrix}
-        1 & 0 & 0 & 0
-      \end{matrix}
-    \right],
-    \left[
-       \begin{matrix}
-         1 & 1 & 1 & 0
-       \end{matrix}
-    \right],
-    \left[
-      \begin{matrix}
-        0 & 0 & 0 & 0
-      \end{matrix}
-    \right],
-    1 
-  \right) = \frac{1 - 0}{1 + 0} = 1.
+ dens_1\left([1\qquad 0\qquad 0\qquad 0 ], [1\qquad 1\qquad 1\qquad 0], [0\qquad 0\qquad 0\qquad 0],1\right)=\frac{1-0}{1+0}=1
 </math>
 
 That means that basis rows with a single 1 are preferred to the row with four 1’s, therefore this greedy algorithm would generate the exact solution. In general, this greedy algorithm proceeds in many smaller steps, preferring ’environment friendlier’ basis vectors with few 1’s to those basis vectors with many 1’s. This algorithm can be used to generate a good initial guess for Iter.
