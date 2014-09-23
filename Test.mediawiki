@@ -192,11 +192,15 @@ dens_c(\rho, A, \tilde{A}) :=
 \begin{cases}
 \frac{c_1 - c_2}{c_1 + c_2}&\text{if defined} \\
 -1 & \text{if denominator is 0}
-\end{cases}.
+\end{cases},
 </math>
-
+with
 <math>
-\frac{c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} - \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}}{c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} + \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}}
+c_1 =c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\}
+</math>
+and
+<math>
+c_2 = \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}
 </math>
 
 <math>
