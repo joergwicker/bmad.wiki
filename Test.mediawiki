@@ -115,7 +115,9 @@ the change of the reconstruction error wrt. <math>A</math> in case of inclusion 
  B^{[k]}_{k, \bullet} = \rho^\ast := 
       argmax_{\rho\in K} 
         \sum_{i=1, C^\rho_{i, k} = 1}^h 
-          dE^+_k(\rho, A, \tilde{A}^{[k-1]},i) \\
+          dE^+_k(\rho, A, \tilde{A}^{[k-1]},i)
+</math>
+</math>
   C^{[k]}_{\bullet, k} = C^{\rho^*}_{\bullet, k},
 </math>
 
