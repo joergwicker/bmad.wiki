@@ -190,8 +190,7 @@ include the last basis row, and then terminate yielding a suboptimal solution. A
 <math>
 dens_c(\rho, A, \tilde{A}) :=
 \begin{cases}
-\frac{
-c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} - \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}}{c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} + \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}}&\text{if defined} \\
+\frac{c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} - \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}}{c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} + \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}}&\text{if defined} \\
 -1 & \text{if denominator is 0}
 \end{cases}.
 </math>
