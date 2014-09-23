@@ -105,7 +105,7 @@ where <math>\tilde{A}^{[k-1]} = C^{[k-1]} \otimes B^{[k-1]}</math> is the approx
       j: \rho_j = 1, 
       \tilde{A}_{i,j} = 0, 
       A_{i, j} = 1\} - \#\{j: \rho_j = 1, 
-      \tilde{A}_{i, j} = 0, 
+      \tilde{A}_{i, j} = 0, A_{i,j}=0
     \}
 </math>
 
