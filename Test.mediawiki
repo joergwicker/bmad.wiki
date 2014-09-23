@@ -89,6 +89,7 @@ We now turn to basis selection subalgorithms. These subalgorithms choose exactly
 ==== Greedy Algorithm ====
 
 This subalgorithm was used as the second step in Miettinen’s DBP algorithm. First, <math>C</math> and <math>B</math> are initialized as zero matrices of required dimensions. Then, for each <math>k \in \{1, \ldots , d\}</math>, the <math>k</math>-th row of <math>B</math> is set to one of the candidate rows from the matrix K, and the <math>k</math>-th column of <math>C</math> is modified accordingly, such that the reconstruction error decreases as much as possible, given all previous basis rows and columns of <math>C</math>. More precisely, for each <math>k</math>, we test all remaining candidate rows <math>\rho</math> as follows: we calculate the potential <math>k</math>-th column of <math>C</math>, by setting:
+
 <math>
   C^\rho_{i, k} := \left\{
     \begin{array}{ll}
