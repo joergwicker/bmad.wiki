@@ -16,7 +16,7 @@ Real world data often contains missing values (which we denote by ’?’). We w
     \big\}
 </math>
 
-for <math>A\in (\mathbb{B} \vup \{?\})^{h \times w}}</math> and <math>\tilde{A}\in \mathbb{B}^{h \times w}</math>, that is, the number of entries in <math>\tilde{A}</math> that differ from known values of the matrix <math>A</math>. If all entries of <math>A</math> are known, this error is just the <math>L^1</math> norm of the real-valued difference between <math>\tilde{A}</math> and <math>A</math>. If we want to value different kinds of errors (<math>0 \rightarrow 1</math> vs. <math>1 \rightarrow 0</math>) differently, we can also consider the following measure for the reconstruction error:
+for <math>A\in (\mathbb{B} \cup \{?\})^{h \times w}}</math> and <math>\tilde{A}\in \mathbb{B}^{h \times w}</math>, that is, the number of entries in <math>\tilde{A}</math> that differ from known values of the matrix <math>A</math>. If all entries of <math>A</math> are known, this error is just the <math>L^1</math> norm of the real-valued difference between <math>\tilde{A}</math> and <math>A</math>. If we want to value different kinds of errors (<math>0 \rightarrow 1</math> vs. <math>1 \rightarrow 0</math>) differently, we can also consider the following measure for the reconstruction error:
 
 <math>
 E_c(A, \tilde{A}) := 
