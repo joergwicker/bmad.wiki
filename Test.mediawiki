@@ -101,7 +101,9 @@ where <math>\tilde{A}^{[k-1]} = C^{[k-1]} \otimes B^{[k-1]}</math> is the approx
 
 <math>
   dE^+_c(\rho, A, \tilde{A}, i) := 
-    
+    c\cdot\#\{
+      
+    \}
 </math>
 
 the change of the reconstruction error wrt. <math>A</math> in case of inclusion of the candidate <math>\rho</math> into the <math>i</math>-th row of approximation matrix <math>A</math>. Then we set
