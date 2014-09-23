@@ -1,6 +1,6 @@
 == Boolean Matrix Decomposition ==
 
-Let B be the two-element Boolean algebra, that is, the set {0, 1} equipped with binary operations <math>\wedge</math> (AND), <math>\vee</math> (OR), and the unary operation <math>\neg </math> (NOT). First, we define the Boolean matrix product. Let A ∈ B h×m and B ∈ B m×w be two Boolean matrices for some natural numbers h, w, m ∈ N. Their Boolean product A ⊗ B ∈ B h×w is defined as follows:
+Let B be the two-element Boolean algebra, that is, the set {0, 1} equipped with binary operations <math>\wedge</math> (AND), <math>\vee</math> (OR), and the unary operation <math>\neg </math> (NOT). First, we define the Boolean matrix product. Let <math>A \in \mathbb{b}^{h \times m}</math> and <math>A \in \mathbb{B}^{m \times w}</math> be two Boolean matrices for some natural numbers h, w, m ∈ N. Their Boolean product A ⊗ B ∈ B h×w is defined as follows:
 
 
 <math>
