@@ -2,19 +2,18 @@
 
 Let B be the two-element Boolean algebra, that is, the set {0, 1} equipped with binary operations <math>\wedge</math> (AND), <math>\vee</math> (OR), and the unary operation <math>\neg </math> (NOT). First, we define the Boolean matrix product. Let <math>A \in \mathbb{b}^{h \times m}</math> and <math>A \in \mathbb{B}^{m \times w}</math> be two Boolean matrices for some natural numbers <math>h, w, m \in N</math>. Their Boolean product <math>(A\circ B)\in \mathbb{B}^{h\times w}</math> is defined as follows:
 
-
 <math>
-  $A\otimes B := \left[\bigvee_{k = 1}^{m}A_{i,k}\wedge B_{k,j}\right]_{i,j}.$
+  A\otimes B := \left[\bigvee_{k = 1}^{m}A_{i,k}\wedge B_{k,j}\right]_{i,j}.
 </math>
 
-Real world data often contains missing values (which we denote by ’?’). We want to allow Boolean matrices with missing values as input for our decomposition algorithms. Given a boolean matrix A ∈ (B ∪ {?}) h×w (possibly with some values missing) and a parameter d ∈ {1, . . . , h}, we want to find factor matrices C ∈ B h×d and B ∈ B d×w , such that the reconstruction C ⊗ B is as close to the original matrix A as possible. More precisely, we define the reconstruction error E as follows:
+Real world data often contains missing values (which we denote by ’?’). We want to allow Boolean matrices with missing values as input for our decomposition algorithms. Given a boolean matrix <math>A \in (\mathbb{B} \cup \{?\})^{h\times w}</math> (possibly with some values missing) and a parameter <math>d \in \{1, . . . , h\}</math>, we want to find factor matrices <math>C \in \mathbb{B}^{h \times d}</math> and <math>B \in \mathbb{B}^{d \times w}</math>, such that the reconstruction <math>C\otimes B </math> is as close to the original matrix <math>A</math> as possible. More precisely, we define the reconstruction error <math>E</math> as follows:
 
 <math>
-  $E(A, \tilde{A}) := 
+  E(A, \tilde{A}) := 
     \#\big\{
       (i, j)\in\{1,\dots,h\}\times\{1,\dots,w\}: 
       A_{i, j} \neq ?\,\textrm{and}\, A_{i, j} \neq \tilde{A}_{i, j}
-    \big\}$
+    \big\}
 </math>
 
 for A ∈ (B ∪ {?}) h×w and A ˜ ∈ B h×w , that is, the number of entries in A ˜ that differ from known values of the matrix A. If all entries of A are known, this error is just the L 1 norm of the real-valued difference between A ˜ and A. If we want to value different kinds of errors (0 → 1 vs. 1 → 0) differently, we can also consider the following measure for the reconstruction error:
