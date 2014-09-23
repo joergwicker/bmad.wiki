@@ -215,8 +215,8 @@ include the last basis row, and then terminate yielding a suboptimal solution. A
           \tilde{A}_{j} = 0, 
           A_{j} = 0 
         \}
-      } &\textrm{if defined} \\
-      -1 & \textrm{if denominator is 0} 
+      } &if defined \\
+      -1 & if denominator is 0 
     \end{cases}
   \right..
 </math>
