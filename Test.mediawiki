@@ -197,7 +197,10 @@ include the last basis row, and then terminate yielding a suboptimal solution. A
 </math>
 
 <math>
- j: 
+c\cdot\#\{
+j: \rho_j =1
+\tilde{A}_{j}=0,
+A_j = 1 \}\#\{j: 
           \rho_j = 1, 
           \tilde{A}_{j} = 0, 
           A_{j} = 1
@@ -205,7 +208,7 @@ include the last basis row, and then terminate yielding a suboptimal solution. A
         \#\{
 	j:
 	\rho_j = 1,
-	\tilde{A}_{j} = 0, A_{j} = 0
+	\tilde{A}_{j} = 0, A_{j} = 0 \}
 </math>
 
 
