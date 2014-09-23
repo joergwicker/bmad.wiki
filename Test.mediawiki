@@ -143,7 +143,7 @@ Several minor modifications of the local search are possible. For example, we au
 This set contains those rows of <math>A</math> (their indices, to be more precise), for which the candidate ρ is ’potentially rather useful’, in the sense that the corresponding entry of <math>C^\rho</math> would be set to <math>1<math> for <math>k=1</math> (that is, <math>\rho</math> is useful if one ignores all other candidates). When calculating <math>C^{\rho}_{i,k}</math> for <math>k > 1</math>, we simply set all entries for <math>i \notin P_\rho</math> to zero. We thus ignore the theoretical possibility, that a candidate that is harmful by itself can become useful after inclusion of other candidates. This modification does not seem to affect the quality of the basis, but enables us to omit some of the unnecessary calculations.
 
 == Representing vectors as combinations of basis vectors ==
- 
+
 The input for algorithms in this step consists of the original matrix <math>A</math>, the basis matrix <math>B</math>, and the approximation of matrix <math>C</math>, generated as byproduct in the second step. The goal is to improve (or to build from scratch) the matrix <math>C</math>, which describes how rows of matrix <math>A</math> can be expressed as boolean combinations of the basis rows. A trivial algorithm could just return <math>C</math> (which worked sufficiently well with Association+Greedy in Miettinen’s DBP). We consider several other possibilities. As mentioned before, it suffices to specify how a single row of <math>A</math> is reconstructed. Hence we assume withoul loss of generality that <math>A</math> and <math>C</math> are row vectors.
 
 === Iter ===
@@ -160,19 +160,19 @@ The previous algorithm has it’s weaknesses, as illustrated by the following ex
 <math>
   B := 
    \left[
-     \begin{array}{cccc}
+     \begin{smallmatrix}
        1 & 0 & 0 & 0 \\ 
        0 & 1 & 0 & 0 \\ 
        0 & 0 & 1 & 0 \\ 
        1 & 1 & 1 & 1
-     \end{array}
+     \end{smallmatrix}
    \right]
   \qquad
   A := 
     \left[
-      \begin{array}{cccc}
+      \begin{smallmatrix}
         1 & 1 & 1 & 0
-      \end{array}
+      \end{smallmatrix}
     \right].
 </math>
 
