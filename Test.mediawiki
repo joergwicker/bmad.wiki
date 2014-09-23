@@ -200,18 +200,7 @@ include the last basis row, and then terminate yielding a suboptimal solution. A
 \frac{
        a
       }{
-        c\cdot\#\{
-          j: 
-          \rho_j = 1, 
-          \tilde{A}_{j} = 0, 
-          A_{j} = 1
-        \} + 
-        \#\{
-          j: 
-          \rho_j = 1, 
-          \tilde{A}_{j} = 0, 
-          A_{j} = 0 
-        \}
+       b
       }
 </math>
 
