@@ -196,11 +196,7 @@ dens_c(\rho, A, \tilde{A}) :=
 </math>
 
 <math>
-c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} - \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}
-</math>
-
-<math>
-c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} + \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}
+\frac{c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} - \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}}{c\cdot\#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 1\} + \#\{j: \rho_j = 1, \tilde{A}_{j} = 0, A_{j} = 0\}}
 </math>
 
 Again considering the example, we calculate:
