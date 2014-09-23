@@ -97,14 +97,14 @@ This subalgorithm was used as the second step in Miettinen’s DBP algorithm. Fi
   ,\quad i\in\{1,\dots,h\},
 </math>
 
-where <math>\tilde{A}^{[k-1]} = C^{[k-1]} \ctimes B^{[k-1]}</math> is the approximation obtained in the previous <math>k-1</math> steps, and
+where <math>\tilde{A}^{[k-1]} = C^{[k-1]} \otimes B^{[k-1]}</math> is the approximation obtained in the previous <math>k-1</math> steps, and
 
 <math>
   dE^+_c(\rho, A, \tilde{A}, i) := 
-    c\cdot\#\{
+    c\cdot#\{
       j: \rho_j = 1, 
       \tilde{A}_{i, j} = 0, 
-      A_{i, j} = 1\} - \#\{j: \rho_j = 1, 
+      A_{i, j} = 1\} - #\{j: \rho_j = 1, 
       \tilde{A}_{i, j} = 0, 
       A_{i, j} = 0 
     \}
