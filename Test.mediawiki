@@ -167,16 +167,22 @@ The previous algorithm has it’s weaknesses, as illustrated by the following ex
        1 & 1 & 1 & 1
      \end{matrix}
    \right]
-
 </math>
-
+<math>
+  A := 
+    \left[
+      \begin{matrix}
+        1 & 1 & 1 & 0
+      \end{matrix}
+    \right].
+</math>
 Obviously, the matrix A can be represented by rows of the matrix <math>B</math> (OR-ing first three basis rows). The cover-greedy algorithm, however, would calculate
 
 <math>
  $dE^+_1\left(
-    \left[\begin{array}{cccc}1 & 1 & 1 & 1\end{array}\right],
-    \left[\begin{array}{cccc}1 & 1 & 1 & 0\end{array}\right],
-    \left[\begin{array}{cccc}0 & 0 & 0 & 0\end{array}\right],
+    \left[\begin{matrix}1 & 1 & 1 & 1\end{matrix}\right],
+    \left[\begin{matrix}1 & 1 & 1 & 0\end{matrix}\right],
+    \left[\begin{matrix}0 & 0 & 0 & 0\end{matrix}\right],
     1 
   \right) = 3 - 1 = 2 > 1, $
 </math>
@@ -184,8 +190,8 @@ Obviously, the matrix A can be represented by rows of the matrix <math>B</math> 
 include the last basis row, and then terminate yielding a suboptimal solution. Also note that postprocessing this suboptimal solution with the Iter would not improve it. To avoid this, instead of minimizing the reconstruction error itself in each step, we maximize the reconstruction error improvement density:
 
 <math>
- $dens_c(\rho, A, \tilde{A}) := \left\{
-    \begin{array}{ll}
+ dens_c(\rho, A, \tilde{A}) := \left\{
+    \begin{cases}
       \frac{
         c\cdot\#\{
           j: 
@@ -213,27 +219,27 @@ include the last basis row, and then terminate yielding a suboptimal solution. A
         \}
       } &\textrm{if defined} \\
       -1 & \textrm{if denominator is 0} 
-    \end{array}
-  \right..$
+    \end{cases}
+  \right..
 </math>
 
 Again considering the example, we calculate:
 <math>
  $dens_1\left(
     \left[
-      \begin{array}{cccc}
+      \begin{matrix}
         1 & 1 & 1 & 1
-      \end{array}
+      \end{matrix}
     \right],
     \left[
-      \begin{array}{cccc}
+      \begin{matrix}
         1 & 1 & 1 & 0
-      \end{array}
+      \end{matrix}
     \right],
     \left[
-      \begin{array}{cccc}
+      \begin{matrix}
         0 & 0 & 0 & 0
-      \end{array}
+      \end{matrix}
     \right],
     1 
   \right) = \frac{3 - 1}{3 + 1} = \frac{1}{2},$
@@ -244,19 +250,19 @@ and on the other hand
 <math>
  dens_1\left(
     \left[
-      \begin{array}{cccc}
+      \begin{matrix}
         1 & 0 & 0 & 0
-      \end{array}
+      \end{matrix}
     \right],
     \left[
-       \begin{array}{cccc}
+       \begin{matrix}
          1 & 1 & 1 & 0
-       \end{array}
+       \end{matrix}
     \right],
     \left[
-      \begin{array}{cccc}
+      \begin{matrix}
         0 & 0 & 0 & 0
-      \end{array}
+      \end{matrix}
     \right],
     1 
   \right) = \frac{1 - 0}{1 + 0} = 1.
