@@ -48,7 +48,7 @@ This is a trivial way to generate candidate patterns: if all values are known, o
 
 ==== Association ==== 
 
-This is a candidate generation method proposed by Miettinen et al. as first step of their DBP-Algorithm. Let <math>\tau \in \[ 0,1 \]</math> be some threshold value. For <math>i,j \in \{1,\ldots ,w\}</math> let
+This is a candidate generation method proposed by Miettinen et al. as first step of their DBP-Algorithm. Let <math>\tau \in [ 0,1 ]</math> be some threshold value. For <math>i,j \in \{1,\ldots ,w\}</math> let
 
 <math>
   \alpha(i\Rightarrow j) := 
@@ -100,7 +100,7 @@ This subalgorithm was used as the second step in Miettinen’s DBP algorithm. Fi
   \quad i\in\{1,\dots,h\},
 </math>
 
-where <math>\tilde{A}^{\[k-1\]} = C^{\[k-1\]} \ctimes B^{\[k-1\]}</math> is the approximation obtained in the previous <math>k − 1</math> steps, and
+where <math>\tilde{A}^{[k-1]} = C^{[k-1]} \ctimes B^{[k-1]}</math> is the approximation obtained in the previous <math>k − 1</math> steps, and
 
 <math>
   dE^+_c(\rho, A, \tilde{A}, i) := 
