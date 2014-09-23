@@ -167,13 +167,6 @@ The previous algorithm has it’s weaknesses, as illustrated by the following ex
        1 & 1 & 1 & 1
      \end{smallmatrix}
    \right]
-  \qquad
-  A := 
-    \left[
-      \begin{smallmatrix}
-        1 & 1 & 1 & 0
-      \end{smallmatrix}
-    \right].
 </math>
 
 Obviously, the matrix A can be represented by rows of the matrix <math>B</math> (OR-ing first three basis rows). The cover-greedy algorithm, however, would calculate
