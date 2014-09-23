@@ -16,15 +16,15 @@ Real world data often contains missing values (which we denote by ’?’). We w
     \big\}
 </math>
 
-for A ∈ (B ∪ {?}) h×w and A ˜ ∈ B h×w , that is, the number of entries in A ˜ that differ from known values of the matrix A. If all entries of A are known, this error is just the L 1 norm of the real-valued difference between A ˜ and A. If we want to value different kinds of errors (0 → 1 vs. 1 → 0) differently, we can also consider the following measure for the reconstruction error:
+for <math>A\in (\mathbb{B} \vup \{?\})^{h \times w}}</math> and <math>\tilde{A}\in \mathbb{B}^{h \times w}</math>, that is, the number of entries in <math>\tilde{A}</math> that differ from known values of the matrix <math>A</math>. If all entries of <math>A</math> are known, this error is just the <math>L^1</math> norm of the real-valued difference between <math>\tilde{A}</math> and <math>A</math>. If we want to value different kinds of errors (<math>0 \rightarrow 1</math> vs. <math>1 \rightarrow 0</math>) differently, we can also consider the following measure for the reconstruction error:
 
 <math>
- $E_c(A, \tilde{A}) := 
+E_c(A, \tilde{A}) := 
     c\cdot\#\big\{(i, j): A_{i, j} = 1 \neq \tilde{A}_{i,j}\big\} + 
-          \#\big\{(i, j): A_{i, j} = 0 \neq \tilde{A}_{i,j}\big\} $
+          \#\big\{(i, j): A_{i, j} = 0 \neq \tilde{A}_{i,j}\big\}
 </math>
 
-for some positive constant c ∈ R >0 . Large values of c mean that 1 → 0 errors have more weight, while c < 1 means that 0 → 1 errors are more important. For c = 1 the weighted reconstruction error E 1 coincides with the unweighted version E. Using these definitions, a more precise formulation of the boolean matrix decomposition problem is as follows: given A ∈ (B ∪ {?}) h×w , compression dimension d ∈ {1, . . . , h} and the weight c ∈ R >0 , find matrices C ∈ B h×d and B ∈ B d×w , such that the reconstruction error E c (A, C ⊗ B) is minimized. 
+for some positive constant <math>c \in \mathbb{R}_{>0}</math>. Large values of <math>c</math> mean that <math>1 \rightarrow 0</math> errors have more weight, while <math>c < 1</math> means that <math>0 \rightarrow 1</math> errors are more important. For <math>c = 1</math> the weighted reconstruction error <math>E_1</math> coincides with the unweighted version <math>E</math>. Using these definitions, a more precise formulation of the Boolean matrix decomposition problem is as follows: given <math>A \in (\mathbb{B} \cup \{?\})^{h\times w}, compression dimension <math>d \in \{1, \ldots , h\}</math> and the weight <math>c \in \mathbb{R}_{>0}</math>, find matrices <math>C\in \mathbb{B}^{h \times d}</math> and <math>B\in \mathbb{B}^{d\times w}</math>, such that the reconstruction error <math>E_c (A,C \otimes B)</math> is minimized. 
 
 The problem is known to be NP-complete for boolean matrices without unknown values (Miettinen, 2008). By obvious reduction, this also holds for the slightly extended problem presented here. Therefore, we do not attempt to solve the problem exactly, but instead consider a family of heuristics suitable for construction of approximate solutions.
 
