@@ -5,7 +5,6 @@ Boolean matrix decomposition is a method to obtain a compressed representation o
 The software is licenced under GPLv3, source and binaries are available for download.
 
 
-_The Wiki is still under construction!_
 
 [[Documentation]]
 
