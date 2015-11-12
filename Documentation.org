@@ -1,4 +1,4 @@
-== Boolean Matrix Decomposition ==
+* Boolean Matrix Decomposition 
 
 Let B be the two-element Boolean algebra, that is, the set {0, 1} equipped with binary operations <math>\wedge</math> (AND), <math>\vee</math> (OR), and the unary operation <math>\neg </math> (NOT). First, we define the Boolean matrix product. Let <math>A \in \mathbb{b}^{h \times m}</math> and <math>A \in \mathbb{B}^{m \times w}</math> be two Boolean matrices for some natural numbers <math>h, w, m \in N</math>. Their Boolean product <math>(A\circ B)\in \mathbb{B}^{h\times w}</math> is defined as follows:
 
@@ -28,7 +28,7 @@ for some positive constant <math>c \in \mathbb{R}_{>0}</math>. Large values of <
 
 The problem is known to be NP-complete for boolean matrices without unknown values (Miettinen, 2008). By obvious reduction, this also holds for the slightly extended problem presented here. Therefore, we do not attempt to solve the problem exactly, but instead consider a family of heuristics suitable for construction of approximate solutions.
 
-== Algorithms ==
+* Algorithms 
 
 We provide an implementation of a family of modular algorithms, which include several algorithms previously proposed by Miettinen et al. As previously, let <math>A\in \mathbb{B}^{w\times h}, d \in \{1, \ldots, h\}</math>  and <math>c>0</math> be the input parameters. Algorithms representable in our framework consist of three subalgorithms, which are more or less independent of each other.
 
@@ -38,15 +38,15 @@ We provide an implementation of a family of modular algorithms, which include se
 
 '''Boolean Combination''' In this step, the matrix <math>C</math> (combination, first factor) is constructed. The goal is to represent rows of the original matrix <math>A</math> as Boolean combinations (analogon of linear combination, known from linear algebra) of the basis patterns from the matrix <math>B</math>. Obviously, each row of the matrix <math>A</math> can be represented independently, hence it is enough to specify how to calculate entries of one single row of <math>C</math>.
 
-=== Candidate Generation ===
+** Candidate Generation
 
 Subalgorithms of this section generate a candidate matrix <math>K</math>, given the original matrix <math>A</math> and the parameter <math>d</math> (<math>d</math> is not used by algorithms considered here, however).
 
-==== Identity ====
+*** Identity 
 
 This is a trivial way to generate candidate patterns: if all values are known, one simply declares all rows of <math>A</math> to be candidates. This strategy is reasonable if one assumes that the matrix <math>A</math> already contains the ’pure prototypical patterns’, from which all other patterns arise. For example, in the context of text classification, with words as labels and books as instances, one could speculate that for each topic there is at least one book that treats this topic exclusively, constituting a perfect basis pattern. This strategy is applied in Miettinen’s Loc&Iter algorithm. For the case with missing values, a small modification is necessary. From the definition of the reconstruction error follows that missing values in the second argument are either useless (predicting <math>?\rightarrow ?</math>, which is ignored anyway) or even harmful (predicting <math>0 \rightarrow ?</math> or <math>1 \rightarrow ?</math>, which increases the reconstruction error). Thus, there is no reason to use missing values in the factor matrices. Instead of using rows of A directly as candidate patterns, we modify these rows, replacing all missing values by zeros. Assuming that in third step no missing values are used for the first factor, this leads to a reconstruction matrix that contains no missing values. Thus, boolean matrix decomposition can also be viewed as a gap-filling algorithm.
 
-==== Association ==== 
+*** Association
 
 This is a candidate generation method proposed by Miettinen et al. as first step of their DBP-Algorithm. Let <math>\tau \in [ 0,1 ]</math> be some threshold value. For <math>i,j \in \{1,\ldots ,w\}</math> let
 
@@ -67,7 +67,7 @@ denote the association between the <math>i</math>-th and the <math>j</math>-th c
 
 The parameter <math>\tau</math> can be used to control level of confidence. For <math>\tau = 1</math>, in order for the <math>(i, j)</math>-th entry of <math>K</math> to be 1, all of ones contained in the <math>i</math>-th column must also be contained in the <math>j</math>-th column. For <math>\tau = 0</math>, the predicate <math>\alpha(i \rightarrow j)\geq \tau</math> becomes trivially true, yielding a candidates matrix filled with ones. There seems to be no obvious natural choice for <math>\tau</math> , so that the whole algorithm gets parameterized by one more parameter. The quality of the reconstruction strongly depends on the choice of <math>\tau</math>, which can be easily found e.g. by a one-dimensional grid search.
 
-==== Intersection ==== 
+*** Intersection
 
 For each pair of rows of the matrix <math>A</math>, the minimum is calculated entrywise, yielding a candidate pattern. Due to the same argument as for Identity, all unknowns in the candidate pattern should be replaced by zeroes, i.e. <math>K\in \{0, 1\}^{h^2\times w}</math>:
 
@@ -80,11 +80,11 @@ For each pair of rows of the matrix <math>A</math>, the minimum is calculated en
 ,\quad i,j\in\{1,\dots,h\},\,m \in \{1,\dots,w\}.
 </math>
 
-=== Basis Selection ===
+** Basis Selection 
 
 We now turn to basis selection subalgorithms. These subalgorithms choose exactly d basis rows from the candidate matrix <math>K</math>, which then together form the basis matrix <math>B</math>. All of the algorithms described here produce an approximation of the matrix <math>C</math> as byproduct, which can be used in the next step.
 
-==== Greedy Algorithm ====
+*** Greedy Algorithm 
 
 This subalgorithm was used as the second step in Miettinen’s DBP algorithm. First, <math>C</math> and <math>B</math> are initialized as zero matrices of required dimensions. Then, for each <math>k \in \{1, \ldots , d\}</math>, the <math>k</math>-th row of <math>B</math> is set to one of the candidate rows from the matrix K, and the <math>k</math>-th column of <math>C</math> is modified accordingly, such that the reconstruction error decreases as much as possible, given all previous basis rows and columns of <math>C</math>. More precisely, for each <math>k</math>, we test all remaining candidate rows <math>\rho</math> as follows: we calculate the potential <math>k</math>-th column of <math>C</math>, by setting:
 
@@ -124,12 +124,12 @@ the change of the reconstruction error wrt. <math>A</math> in case of inclusion 
 
 where <math>M_{k,\cdot}</math> and <math>M_{\cdot, k}</math> denotes <math>k</math>-th row, resp. <math>k</math>-th column of a matrix <math>M</math>.
 
-==== Local Search ====
+*** Local Search 
 
 This is an improved version of the previous subalgorithm, used by Miettinen in the second step in his Loc&Iter algorithm. It starts basically just as the greedy algorithm, but instead of terminating after a single pass, it iterates over <math>k \in \{1, \ldots, d\} </math> repeatedly, each time attempting to replace the <math>k</math>-th basis row of <math>B</math> by another candidate row, given all other rows of <math>B</math>, and all entries of <math>C</math>, except those in the <math>k</math>-th column. It terminates, when the reconstruction error does not decrease any more.
 
 
-==== Minor variations of the local search ====
+*** Minor variations of the local search 
 
 Several minor modifications of the local search are possible. For example, we augmented the algorithm by a preprocessing step, in which we calculate
 <math>
@@ -142,19 +142,19 @@ Several minor modifications of the local search are possible. For example, we au
 
 This set contains those rows of <math>A</math> (their indices, to be more precise), for which the candidate ρ is ’potentially rather useful’, in the sense that the corresponding entry of <math>C^\rho</math> would be set to <math>1<math> for <math>k=1</math> (that is, <math>\rho</math> is useful if one ignores all other candidates). When calculating <math>C^{\rho}_{i,k}</math> for <math>k > 1</math>, we simply set all entries for <math>i \notin P_\rho</math> to zero. We thus ignore the theoretical possibility, that a candidate that is harmful by itself can become useful after inclusion of other candidates. This modification does not seem to affect the quality of the basis, but enables us to omit some of the unnecessary calculations.
 
-== Representing vectors as combinations of basis vectors ==
+* Representing vectors as combinations of basis vectors 
 
 The input for algorithms in this step consists of the original matrix <math>A</math>, the basis matrix <math>B</math>, and the approximation of matrix <math>C</math>, generated as byproduct in the second step. The goal is to improve (or to build from scratch) the matrix <math>C</math>, which describes how rows of matrix <math>A</math> can be expressed as boolean combinations of the basis rows. A trivial algorithm could just return <math>C</math> (which worked sufficiently well with Association+Greedy in Miettinen’s DBP). We consider several other possibilities. As mentioned before, it suffices to specify how a single row of <math>A</math> is reconstructed. Hence we assume withoul loss of generality that <math>A</math> and <math>C</math> are row vectors.
 
-=== Iter ===
+** Iter 
 
 This subalgorithm is the final step in Miettinen’s Loc&Iter algorithm. It keeps the matrix <math>C</math> from the previous step. It iterates multiple times over entries of <math>C</math>, and uses <math>dE^+_c</math> to check if flipping an entry decreases the reconstruction error. The iteration terminates, if no changes are made during one iteration over all entries of <math>C</math>. Note that this subalgorithm can always be executed after every other boolean combination algorithm, because it just does nothing in the worst case, but possibly finds some improvements, overseen by the preceeding boolean combination subalgorithm.
 
-=== Cover-greedy algorithm ===
+** Cover-greedy algorithm 
 
 One can also reconstruct the matrix <math>C</math> from scratch. We start with an empty row <math>C</math>. Then we repeatedly search a basis row <math>\rho</math> that maximizes <math>dE^+_c(\rho, A, \tilde{A},1)</math>, given all previously included basis rows. If the value of <math>dE^+_c(\rho, A, \tilde{A},1)</math> is positive, we set the corresponding entry of <math>C</math> to 1, and search for the next <math>\rho</math>. If this value is negative, we stop the process.
 
-=== Density-greedy algorithm ===
+** Density-greedy algorithm 
 
 The previous algorithm has it’s weaknesses, as illustrated by the following example. Consider
 
