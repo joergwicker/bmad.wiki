@@ -3,8 +3,8 @@
   Let B be the two-element Boolean algebra, that is, the set {0, 1}
   equipped with binary operations \wedge (AND),
   \vee (OR), and the unary operation \neg
-  (NOT). First, we define the Boolean matrix product. Let \(A \in
-  \mathbb{b}^{h \times m}\) and <math>A \in \mathbb{B}^{m \times
+  (NOT). First, we define the Boolean matrix product. Let =A \in
+  \mathbb{b}^{h \times m}= and <math>A \in \mathbb{B}^{m \times
   w}</math> be two Boolean matrices for some natural numbers <math>h,
   w, m \in N</math>. Their Boolean product <math>(A\circ B)\in
   \mathbb{B}^{h\times w}</math> is defined as follows: 
