@@ -6,7 +6,6 @@ The software is licenced under GPLv3, source and binaries are available for down
 
 
 
-[[Documentation]]
 
 [[ECML PKDD Demo][ECML/PKDD Demo]]
 
